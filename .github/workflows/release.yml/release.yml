@@ -1,0 +1,18 @@
+name: Release mig33
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download mig33.apk dari release sumber
+        run: curl -fL -o mig33.apk https://github.com/Tuyul-Google/mig33/releases/download/v1.0/mig33.apk
+      - name: Verifikasi checksum
+        run: echo "2b3c38526bdb575922774943596d71f2c783390765acb793ee79c6555e1e9380  mig33.apk" | sha256sum -c -
+      - name: Buat release v1.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create v1.0 mig33.apk --title "mig33 1.0" --notes "Aplikasi chat mig33 untuk Android. Download file mig33.apk yang terlampir pada release ini untuk memasangnya." --target main
